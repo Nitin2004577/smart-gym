@@ -1,8 +1,9 @@
 import React from 'react'
+import { SignInButton } from '@clerk/nextjs';
 
 const HomePage = () => {
   return (
-    <div>HomePage</div>
+    <div> <SignInButton/> </div>
   )
 }
 
