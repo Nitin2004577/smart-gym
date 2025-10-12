@@ -1,7 +1,14 @@
-import { clerkMiddleware } from '@clerk/nextjs/server';
+
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+
+const isProctedRoute = createRouteMatcher(["/generate-program","/profile"]);
 
 
-export default clerkMiddleware();
+
+export default clerkMiddleware(async (auth, req) => {
+    if (isProctedRoute(req)) await auth.protect();
+});
+
 
 export const config = {
   matcher: [
