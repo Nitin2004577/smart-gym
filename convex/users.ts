@@ -10,6 +10,17 @@ export const syncUser = mutation ({
 
     },
     handler: async  (ctx, args) => {
-        await ctx.db.insert("users",args)
+        const existingUser = await ctx.db.query("users")
+        .filter((q) => q.eq(q.field("clerkId"), args.clerkId))
+        .first();
+
+        if(existingUser) return;
+
+
+
+
+        
+      return await ctx.db.insert("users",args);
+
     }
 })
